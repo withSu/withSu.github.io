@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import matter from 'gray-matter';
+import {esc,publications} from '../src/templates.mjs';
 import {searchEntries} from '../src/search.mjs';
 const manifest=JSON.parse(await fs.readFile('.generated-files.json','utf8'));
 const pages=manifest.filter(f=>f.endsWith('.html'));
@@ -29,7 +31,18 @@ for(const [file,html] of documents){
 }
 const cv=documents.get('cv/index.html');
 for(const required of ['Sep 2026 - Present','Jan 2026 - Present','Sep 2024 - Dec 2025','CBNU Robotics Lab','Hanyang University'])assert.ok(cv.includes(required),`CV: missing confirmed detail ${required}`);
-assert.ok(documents.get('publications/index.html').includes('No public paper links yet.'),'Publication empty state');
+const paperFiles=(await fs.readdir('content/papers')).filter(name=>name.endsWith('.md'));
+const papers=(await Promise.all(paperFiles.map(async name=>matter(await fs.readFile(`content/papers/${name}`,'utf8')).data))).filter(p=>p.draft!==true);
+const publicationPage=documents.get('publications/index.html');
+assert.ok(publications([]).includes('No public paper links yet.'),'Publication empty state remains available');
+assert.equal(publicationPage.includes('No public paper links yet.'),papers.length===0,'Published papers replace the empty state');
+for(const paper of papers){
+  for(const [label,html] of [['Publications',publicationPage],['CV',cv]]){
+    assert.ok(html.includes(esc(paper.title)),`${label}: missing paper title`);
+    for(const field of ['authorNote','track'])if(paper[field])assert.ok(html.includes(esc(paper[field])),`${label}: missing ${field}`);
+    for(const field of ['project','paper','poster'])if(paper[field])assert.ok(html.includes(`href="${esc(paper[field])}"`),`${label}: missing ${field} link`);
+  }
+}
 assert.ok(documents.get('notes/index.html').includes('No notes have been published yet.'),'Notes empty state');
 const pdf=await fs.readFile('assets/Bumsu-Kim-CV.pdf');assert.equal(pdf.subarray(0,4).toString(),'%PDF','Valid PDF header');
 const app=await fs.readFile('assets/app.js','utf8');for(const match of app.matchAll(/import\("([^"\n]+)"\)/g))assert.ok(manifest.includes(path.posix.join('assets',match[1])),`Missing JS chunk: ${match[1]}`);

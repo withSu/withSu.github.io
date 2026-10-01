@@ -16,7 +16,18 @@ export async function createPDF(p,projects,papers){
   section('Education');p.education.forEach(e=>row(e.degree,e.period,[e.department,e.institution].filter(Boolean).join(', '),''));
   section('Research experience');p.experience.forEach(e=>row(e.role,e.period,e.institution,e.detail));
   section('Selected projects');projects.forEach(e=>row(e.title,e.period??'Public project','',e.summary));
-  if(papers.length){section('Publications');papers.forEach(e=>paragraph(`${e.authors}. ${e.title}. ${e.venue}, ${e.year}.`));}
+  if(papers.length){
+    section('Publications');
+    papers.forEach(e=>{
+      doc.font('Helvetica-Bold').fontSize(10).fillColor(ink).text(e.title,left,doc.y,{width,lineGap:2,link:e.project||e.paper||null});doc.moveDown(.4);
+      paragraph(e.authors);
+      doc.font('Helvetica').fontSize(9).fillColor(muted).text([`${e.venue}, ${e.year}`,e.track?.replaceAll('·','-')].filter(Boolean).join(' - '),left,doc.y,{width,lineGap:2});doc.moveDown(.35);
+      if(e.authorNote){doc.fontSize(8.5).text(e.authorNote,left,doc.y,{width});doc.moveDown(.45);}
+      const paperLinks=[['Project',e.project],['Paper',e.paper],['Poster',e.poster]].filter(([,url])=>url);
+      if(paperLinks.length){const linkY=doc.y;let x=left;for(const [label,url] of paperLinks){doc.font('Helvetica').fontSize(9).fillColor(blue).text(label,x,linkY,{link:url,underline:true,lineBreak:false});x+=doc.widthOfString(label)+18;}doc.y=linkY+17;}
+      doc.moveDown(.35);
+    });
+  }
   doc.fillColor(muted).font('Helvetica').fontSize(8).text('Full project details and current CV: https://withsu.github.io',left,doc.y+12,{width});
   doc.end();await done;
 }
