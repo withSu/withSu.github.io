@@ -78,6 +78,8 @@ assert.equal(searchEntries(index,'CV')[0].url,'/cv/');
 assert.equal(searchEntries(index,'  ＣＶ  ')[0].url,'/cv/');
 assert.ok(searchEntries(index,'반도체').some(e=>e.url==='/projects/semiconductor-anomaly-detection/'));
 assert.ok(searchEntries(index,'self-improvement').some(e=>e.url==='/research/'));
+assert.ok(searchEntries(index,'microrobot').some(e=>e.url==='/research/'),'Microrobotics is discoverable');
+assert.ok(searchEntries(index,'마이크로로봇').some(e=>e.url==='/research/'),'Korean microrobotics search');
 assert.equal(searchEntries(index,'zzzzzznoresult').length,0);
 assert.ok(index.every(e=>!e.url.includes('template')&&!e.url.includes('/drafts/')));
 console.log(`Passed: ${pages.length} pages, ${links} internal links, page metadata, CV dates, honest empty states, search relevance, Korean search, PDF, and lazy-loaded assets.`);

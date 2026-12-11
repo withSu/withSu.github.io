@@ -11,10 +11,11 @@
   "github": "https://github.com/withSu",
   "scholar": "",
   "siteUrl": "https://withsu.github.io",
-  "intro": "I am an integrated M.S./Ph.D. student at Hanyang University and a member of the Intelligent Mobile Computing Lab. My research interests center on self-improving and self-evolving AI, with interests in multimodal learning and industrial anomaly detection.",
+  "intro": "I am an integrated M.S./Ph.D. student at Hanyang University and a member of the Intelligent Mobile Computing Lab. My research spans self-improving multimodal AI and robot learning and control, with interests in magnetic microrobotics and industrial anomaly detection.",
   "interests": [
-    "MLLM self-improvement",
-    "Self-evolving AI",
+    "MLLM self-improvement & self-evolution",
+    "Robot learning & control",
+    "Magnetic microrobotics",
     "Multimodal learning",
     "Industrial anomaly detection"
   ],
