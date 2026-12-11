@@ -27,7 +27,9 @@
       "department": "Department of Artificial Intelligence",
       "publications": [
         "agent-assisted-data-construction"
-      ]
+      ],
+      "publicationId": "graduate",
+      "publicationHeading": "Integrated M.S./Ph.D. Research"
     },
     {
       "degree": "B.S.",
@@ -37,7 +39,9 @@
       "publications": [
         "lightweight-hybrid-network-intrusion-detection",
         "hierarchical-tiny-component-detection"
-      ]
+      ],
+      "publicationId": "undergraduate",
+      "publicationHeading": "Undergraduate Research (B.S.)"
     }
   ],
   "experience": [

@@ -46,6 +46,15 @@ for(const education of profile.education){
  }
 }
 assert.ok(publicationPage.indexOf('UbiComp / ISWC')<publicationPage.indexOf('>ICTC<')&&publicationPage.indexOf('>ICTC<')<publicationPage.indexOf('>ICROS<'),'Publications are newest first');
+for(const [name,html] of [['Publications',publicationPage],['CV',cv]]){
+  const graduate=html.split('id="publications-graduate"')[1]?.split('</section>')[0];
+  const undergraduate=html.split('id="publications-undergraduate"')[1]?.split('</section>')[0];
+  assert.ok(graduate?.includes('Integrated M.S./Ph.D. Research'),`${name}: graduate section heading`);
+  assert.ok(undergraduate?.includes('Undergraduate Research (B.S.)'),`${name}: undergraduate section heading`);
+  assert.ok(graduate.includes('Agent-Assisted Data Construction')&&!graduate.includes('Lightweight Hybrid'),`${name}: graduate paper membership`);
+  assert.ok(undergraduate.includes('Lightweight Hybrid')&&undergraduate.includes('A Hierarchical Approach')&&!undergraduate.includes('Agent-Assisted Data Construction'),`${name}: undergraduate paper membership`);
+  assert.ok(undergraduate.indexOf('Lightweight Hybrid')<undergraduate.indexOf('A Hierarchical Approach'),`${name}: newest undergraduate paper first`);
+}
 assert.ok(publications([]).includes('No public paper links yet.'),'Publication empty state remains available');
 assert.equal(publicationPage.includes('No public paper links yet.'),papers.length===0,'Published papers replace the empty state');
 for(const paper of papers){

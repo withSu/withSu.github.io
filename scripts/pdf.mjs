@@ -1,4 +1,5 @@
 import PDFDocument from 'pdfkit';
+import {groupPublications} from '../src/publication-groups.mjs';
 import {createWriteStream} from 'node:fs';
 export async function createPDF(p,projects,papers){
   const doc=new PDFDocument({size:'A4',margin:48,info:{Title:`${p.name} - Curriculum Vitae`,Author:p.name,Subject:'Academic curriculum vitae'}});
@@ -23,7 +24,11 @@ export async function createPDF(p,projects,papers){
   if(papers.length){
     if(papers.length>1)doc.addPage();
     section('Publications');
-    papers.forEach(e=>{
+    for(const group of groupPublications(papers,p.education)){
+      doc.moveDown(.8);
+      doc.font('Helvetica-Bold').fontSize(11).fillColor(ink).text(group.title,left,doc.y,{width});doc.moveDown(.3);
+      doc.font('Helvetica').fontSize(9).fillColor(muted).text(group.institution,left,doc.y,{width});doc.moveDown(.9);
+      group.papers.forEach(e=>{
       doc.font('Helvetica-Bold').fontSize(10).fillColor(ink).text(e.title,left,doc.y,{width,lineGap:2,link:e.project||e.paper?new URL(e.project||e.paper,p.siteUrl).href:null});doc.moveDown(.4);
       paragraph(e.pdfAuthors||e.authors);
       doc.font('Helvetica').fontSize(9).fillColor(muted).text([`${e.venue}, ${e.year}`,e.track?.replaceAll('·','-')].filter(Boolean).join(' - '),left,doc.y,{width,lineGap:2});doc.moveDown(.35);
@@ -31,7 +36,8 @@ export async function createPDF(p,projects,papers){
       const paperLinks=[['Project',e.project],[e.paperLabel||'Paper',e.paper],['Poster',e.poster]].filter(([,url])=>url);
       if(paperLinks.length){const linkY=doc.y;let x=left;for(const [label,url] of paperLinks){doc.font('Helvetica').fontSize(9).fillColor(blue).text(label,x,linkY,{link:new URL(url,p.siteUrl).href,underline:true,lineBreak:false});x+=doc.widthOfString(label)+18;}doc.y=linkY+17;}
       doc.moveDown(.35);
-    });
+      });
+    }
   }
   doc.fillColor(muted).font('Helvetica').fontSize(8).text('Full project details and current CV: https://withsu.github.io',left,doc.y+12,{width});
   doc.end();await done;
