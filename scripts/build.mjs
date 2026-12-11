@@ -9,11 +9,11 @@ import {createPDF} from './pdf.mjs';
 const profile=JSON.parse(await fs.readFile('content/profile.json','utf8'));
 const generated=[];
 async function write(file,data){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,data);generated.push(file);}
-async function entries(type){const names=(await fs.readdir(`content/${type}`)).filter(n=>n.endsWith('.md'));const items=await Promise.all(names.map(async file=>{const {data,content}=matter(await fs.readFile(`content/${type}/${file}`,'utf8'));return {...data,date:data.date instanceof Date?data.date.toISOString().slice(0,10):data.date,slug:file.slice(0,-3),body:marked.parse(content),type};}));for(const item of items){if(!item.title||!/^[a-z0-9-]+$/.test(item.slug))throw new Error(`Invalid content: ${type}/${item.slug}`);}return items.filter(e=>e.draft!==true).sort((a,b)=>(a.order??99)-(b.order??99)||String(b.year??b.date??'').localeCompare(String(a.year??a.date??'')));}
+async function entries(type){const names=(await fs.readdir(`content/${type}`)).filter(n=>n.endsWith('.md'));const items=await Promise.all(names.map(async file=>{const {data,content}=matter(await fs.readFile(`content/${type}/${file}`,'utf8'));return {...data,date:data.date instanceof Date?data.date.toISOString().slice(0,10):data.date,slug:file.slice(0,-3),body:marked.parse(content),type};}));for(const item of items){if(!item.title||!/^[a-z0-9-]+$/.test(item.slug))throw new Error(`Invalid content: ${type}/${item.slug}`);}return items.filter(e=>e.draft!==true).sort((a,b)=>(a.order??99)-(b.order??99)||String(b.year??'').localeCompare(String(a.year??''))||String(b.date??'').localeCompare(String(a.date??'')));}
 const [projects,papers,notes]=await Promise.all(['projects','papers','notes'].map(entries));
 const documents=[];
 async function page(file,options,keywords=''){await write(file,view.layout(profile,options));documents.push({title:options.title,url:options.url??'/',category:options.category??'Page',summary:options.description??'',keywords,text:options.body.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')});}
-await page('index.html',{title:'About',description:profile.intro,body:view.about(profile)},'Bumsu Kim Hanyang IMCL 한양 소개 연구실');
+await page('index.html',{title:'About',description:profile.intro,body:view.about(profile,papers)},'Bumsu Kim Hanyang IMCL 한양 소개 연구실');
 await page('research/index.html',{title:'Research interests',section:'research',url:'/research/',description:'Self-improvement, self-evolution, multimodal learning, and industrial anomaly detection.',body:view.research(profile,projects)},'관심 분야 연구 self-improving self-evolving MLLM flywheel 플라이휠');
 await page('publications/index.html',{title:'Publications',section:'publications',url:'/publications/',description:'Publications and preprints by Bumsu Kim.',body:view.heading('publications')+view.publications(papers)},'Papers 논문 출판');
 await page('cv/index.html',{title:'CV',section:'cv',url:'/cv/',description:'Education, research experience, selected projects, and downloadable curriculum vitae.',body:view.cv(profile,projects,papers)},'CV resume curriculum vitae 이력 학력 경력');
@@ -23,6 +23,7 @@ await write('papers/index.html',`<!doctype html><html lang="en"><head><meta char
 await write('404.html',view.layout(profile,{title:'Page not found',body:view.heading('page not found','This page may have moved as the website was updated.')+'<p><a href="/">Return to about →</a></p>'}));
 await write('assets/search.json',JSON.stringify(documents));
 await write('assets/site.css',await fs.readFile('src/academic.css'));
+for(const name of (await fs.readdir('public/papers')).filter(name=>name.endsWith('.pdf')))await write(`assets/papers/${name}`,await fs.readFile(`public/papers/${name}`));
 await write('assets/portrait.jpg',await fs.readFile('public/portrait.jpg'));
 await write('assets/roboto-latin.woff2',await fs.readFile('node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2'));
 await write('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="5" fill="#1c1c1d"/><text x="20" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="300" font-size="27" fill="#2698ba">b</text></svg>');

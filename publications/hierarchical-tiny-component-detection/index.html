@@ -1,0 +1,129 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Hierarchical Approach for Detecting Tiny Components Including Soldering Areas in PCB Images | Bumsu Kim</title><meta name="description" content="Hierarchical YOLO with super-resolution for detecting tiny components and soldering regions in PCB images."><meta name="author" content="Bumsu Kim"><meta name="theme-color" content="#1c1c1d"><link rel="canonical" href="https://withsu.github.io/publications/hierarchical-tiny-component-detection/"><meta property="og:type" content="website"><meta property="og:title" content="A Hierarchical Approach for Detecting Tiny Components Including Soldering Areas in PCB Images | Bumsu Kim"><meta property="og:description" content="Hierarchical YOLO with super-resolution for detecting tiny components and soldering regions in PCB images."><meta property="og:url" content="https://withsu.github.io/publications/hierarchical-tiny-component-detection/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/roboto-latin.woff2" as="font" type="font/woff2" crossorigin><script>try{const saved=localStorage.getItem('bk-theme-v2');document.documentElement.dataset.theme=saved==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/assets/site.css?v=21852fdb5f28"><script type="module" src="/assets/app.js?v=90541842d0a2"></script></head><body>
+ <a class="skip-link" href="#main">Skip to content</a><header class="site-header" data-menu-open="false"><div class="container header-inner"><a class="site-name " href="/" aria-label="Bumsu Kim, about">Bumsu Kim</a><nav class="site-nav" id="main-nav" aria-label="Main navigation"><a href="/">about</a><a href="/research/">research interests</a><a href="/publications/" aria-current="page">publications</a><a href="/cv/">cv</a></nav><div class="nav-tools"><button class="search-trigger js-only" type="button" aria-label="Search this website" aria-keyshortcuts="Meta+K Control+K" aria-haspopup="dialog"><kbd>⌘ K</kbd><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</button><button class="icon-button theme-toggle js-only" type="button" aria-label="Switch color theme"><span class="dark-only"><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span><span class="light-only"><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span></button><button class="icon-button menu-toggle js-only" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button></div></div></header>
+ <main class="container main-content" id="main"><div class="page-body"><a class="back-link" href="/publications/">← All publications</a><header class="article-heading"><h1>A Hierarchical Approach for Detecting Tiny Components Including Soldering Areas in PCB Images</h1><p>Hierarchical YOLO with super-resolution for detecting tiny components and soldering regions in PCB images.</p><div class="entry-meta">김범수, 김태정, 하민호, 박태형 · ICROS · 2025</div><p class="entry-meta">First author.</p><div class="article-links"><a href="/assets/papers/icros-2025-tiny-components.pdf" target="_blank" rel="noopener noreferrer">Read paper<!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-up-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></div><ul class="topic-list"><li>Industrial visual inspection</li><li>Tiny object detection</li><li>Undergraduate research</li><li>PCB</li><li>제어로봇학회</li></ul></header><article class="prose"><h2>Overview</h2>
+<p>This work uses a hierarchical YOLO framework with super-resolution to detect tiny components and soldering regions in high-resolution PCB images. Larger components are detected first, followed by finer detection within cropped regions.</p>
+<h2>Original title</h2>
+<p>PCB 영상에서 납땜 영역을 포함한 초소형 부품 탐지를 위한 계층적 방법</p>
+<h2>Authorship and venue</h2>
+<p>Presented at <strong>ICROS 2025</strong> (June 25-27, 2025) during undergraduate study at Chungbuk National University. Bumsu Kim is the first author.</p>
+</article></div></main><footer class="site-footer"><div class="container">© Copyright 2026 Bumsu Kim. <a href="https://imc.hanyang.ac.kr/">IMC Lab</a> · Hanyang University. <a href="/notes/">Research notes</a>.</div></footer>
+ <dialog class="search-dialog" id="site-search" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search</h2><button class="icon-button search-close" type="button" aria-label="Close search"><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</button></div><label class="search-field"><!-- @license lucide-static v1.47.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+<input type="search" id="search-input" placeholder="Search pages, projects, papers…" aria-label="Search pages, projects, and papers" autocomplete="off" spellcheck="false" autofocus></label><div class="search-meta"><span id="search-status" role="status" aria-live="polite"></span><span><kbd>↑</kbd> <kbd>↓</kbd> navigate · <kbd>esc</kbd> close</span></div><ul class="search-results" id="search-results" aria-label="Search results"></ul></dialog></body></html>

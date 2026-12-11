@@ -13,18 +13,23 @@ export async function createPDF(p,projects,papers){
   const paragraph=text=>{doc.font('Helvetica').fontSize(9.5).fillColor(ink).text(text,left,doc.y,{width,lineGap:3});doc.moveDown(.4);};
   const row=(title,period,subtitle,detail)=>{if(doc.y>690)doc.addPage();const y=doc.y;doc.font('Helvetica-Bold').fontSize(10).fillColor(ink).text(title,left,y,{width:340});doc.font('Helvetica').fontSize(8.5).fillColor(muted).text(period,393,y+1,{width:154,align:'right'});doc.y=Math.max(y+17,doc.y);if(subtitle){doc.fontSize(9.5).fillColor(ink).text(subtitle,left,doc.y,{width});doc.moveDown(.25);}if(detail)paragraph(detail);doc.moveDown(.35);};
   section('Research interests');paragraph(p.interests.join(' / '));
-  section('Education');p.education.forEach(e=>row(e.degree,e.period,[e.department,e.institution].filter(Boolean).join(', '),''));
+  section('Education');p.education.forEach(e=>{
+    row(e.degree,e.period,[e.department,e.institution].filter(Boolean).join(', '),'');
+    for(const slug of e.publications??[]){const paper=papers.find(p=>p.slug===slug);const url=paper.project||paper.paper;doc.font('Helvetica').fontSize(8.5).fillColor(blue).text(`${paper.title} (${paper.venue} ${paper.year})`,left,doc.y,{width,lineGap:2,link:new URL(url,p.siteUrl).href});doc.moveDown(.55);}
+    doc.moveDown(.25);
+  });
   section('Research experience');p.experience.forEach(e=>row(e.role,e.period,e.institution,e.detail));
   section('Selected projects');projects.forEach(e=>row(e.title,e.period??'Public project','',e.summary));
   if(papers.length){
+    if(papers.length>1)doc.addPage();
     section('Publications');
     papers.forEach(e=>{
-      doc.font('Helvetica-Bold').fontSize(10).fillColor(ink).text(e.title,left,doc.y,{width,lineGap:2,link:e.project||e.paper||null});doc.moveDown(.4);
-      paragraph(e.authors);
+      doc.font('Helvetica-Bold').fontSize(10).fillColor(ink).text(e.title,left,doc.y,{width,lineGap:2,link:e.project||e.paper?new URL(e.project||e.paper,p.siteUrl).href:null});doc.moveDown(.4);
+      paragraph(e.pdfAuthors||e.authors);
       doc.font('Helvetica').fontSize(9).fillColor(muted).text([`${e.venue}, ${e.year}`,e.track?.replaceAll('·','-')].filter(Boolean).join(' - '),left,doc.y,{width,lineGap:2});doc.moveDown(.35);
       if(e.authorNote){doc.fontSize(8.5).text(e.authorNote,left,doc.y,{width});doc.moveDown(.45);}
-      const paperLinks=[['Project',e.project],['Paper',e.paper],['Poster',e.poster]].filter(([,url])=>url);
-      if(paperLinks.length){const linkY=doc.y;let x=left;for(const [label,url] of paperLinks){doc.font('Helvetica').fontSize(9).fillColor(blue).text(label,x,linkY,{link:url,underline:true,lineBreak:false});x+=doc.widthOfString(label)+18;}doc.y=linkY+17;}
+      const paperLinks=[['Project',e.project],[e.paperLabel||'Paper',e.paper],['Poster',e.poster]].filter(([,url])=>url);
+      if(paperLinks.length){const linkY=doc.y;let x=left;for(const [label,url] of paperLinks){doc.font('Helvetica').fontSize(9).fillColor(blue).text(label,x,linkY,{link:new URL(url,p.siteUrl).href,underline:true,lineBreak:false});x+=doc.widthOfString(label)+18;}doc.y=linkY+17;}
       doc.moveDown(.35);
     });
   }

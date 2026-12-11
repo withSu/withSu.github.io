@@ -24,13 +24,20 @@
       "institution": "Hanyang University",
       "period": "Sep 2026 - Present",
       "detail": "Started September 1, 2026.",
-      "department": "Department of Artificial Intelligence"
+      "department": "Department of Artificial Intelligence",
+      "publications": [
+        "agent-assisted-data-construction"
+      ]
     },
     {
       "degree": "B.S.",
       "department": "School of Information and Communication Engineering",
       "institution": "Chungbuk National University",
-      "period": "2020 - 2025"
+      "period": "2020 - 2025",
+      "publications": [
+        "lightweight-hybrid-network-intrusion-detection",
+        "hierarchical-tiny-component-detection"
+      ]
     }
   ],
   "experience": [

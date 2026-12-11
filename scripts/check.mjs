@@ -32,8 +32,20 @@ for(const [file,html] of documents){
 const cv=documents.get('cv/index.html');
 for(const required of ['Sep 2026 - Present','Jan 2026 - Present','Sep 2024 - Dec 2025','CBNU Robotics Lab','Hanyang University'])assert.ok(cv.includes(required),`CV: missing confirmed detail ${required}`);
 const paperFiles=(await fs.readdir('content/papers')).filter(name=>name.endsWith('.md'));
-const papers=(await Promise.all(paperFiles.map(async name=>matter(await fs.readFile(`content/papers/${name}`,'utf8')).data))).filter(p=>p.draft!==true);
+const papers=(await Promise.all(paperFiles.map(async name=>({...matter(await fs.readFile(`content/papers/${name}`,'utf8')).data,slug:name.slice(0,-3)})))).filter(p=>p.draft!==true);
 const publicationPage=documents.get('publications/index.html');
+const profile=JSON.parse(await fs.readFile('content/profile.json','utf8'));
+for(const education of profile.education){
+ for(const slug of education.publications??[]){
+  const paper=papers.find(p=>p.slug===slug);assert.ok(paper,`Unknown education publication: ${slug}`);
+  const target=paper.project||paper.paper;
+  for(const page of ['index.html','cv/index.html']){
+   const section=documents.get(page).split('id="education"')[1].split('</section>')[0];
+   assert.ok(section.includes(`href="${esc(target)}"`),`${page}: education link for ${slug}`);
+  }
+ }
+}
+assert.ok(publicationPage.indexOf('UbiComp / ISWC')<publicationPage.indexOf('>ICTC<')&&publicationPage.indexOf('>ICTC<')<publicationPage.indexOf('>ICROS<'),'Publications are newest first');
 assert.ok(publications([]).includes('No public paper links yet.'),'Publication empty state remains available');
 assert.equal(publicationPage.includes('No public paper links yet.'),papers.length===0,'Published papers replace the empty state');
 for(const paper of papers){
