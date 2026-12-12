@@ -49,6 +49,13 @@ export function research(p,projects){return `${heading('research interests')}
 <section class="research-pillar robotics-research" id="robot-learning-control" data-toc-label="Robot learning &amp; control" tabindex="-1">
 <h2>Robot Learning & Control</h2>
 <p>My current robotics work explores reinforcement-learning-based navigation of magnetically actuated microrobot swarms in vascular environments. I combine image-based state estimation, magnetic actuation, and physics-based simulation to study closed-loop control.</p>
+<figure class="microrobot-figure">
+<a href="/assets/microrobotics-ur5.webp" title="View full-size illustration">
+<img src="/assets/microrobotics-ur5.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A UR5 arm rotates a magnet above a head model. An enlarged view shows a microrobot swarm following a path through a cerebral artery.">
+</a>
+<figcaption>Cyan arrows show the modeled magnetic field direction. The orange arrow shows the magnet’s rotation.
+<small>AI-assisted illustration with simulated X-rays. Vessel data from the <a href="https://zenodo.org/records/21972006">TopBrain Challenge Data Release</a> by TopBrain Challenge Organizers.</small></figcaption>
+</figure>
 <ul class="research-focus-list">
 <li><strong>Magnetic Microrobotics:</strong> Coordinating an external magnet's motion and rotation to guide a microrobot swarm through constrained environments.</li>
 <li><strong>Image-guided control:</strong> Estimating three-dimensional swarm states from limited X-ray observations and anatomical context, then using those estimates as control feedback.</li>

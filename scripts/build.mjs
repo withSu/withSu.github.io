@@ -25,6 +25,7 @@ await write('assets/search.json',JSON.stringify(documents));
 await write('assets/site.css',await fs.readFile('src/academic.css'));
 for(const name of (await fs.readdir('public/papers')).filter(name=>name.endsWith('.pdf')))await write(`assets/papers/${name}`,await fs.readFile(`public/papers/${name}`));
 await write('assets/portrait.jpg',await fs.readFile('public/portrait.jpg'));
+await write('assets/microrobotics-ur5.webp',await fs.readFile('public/microrobotics-ur5.webp'));
 await write('assets/roboto-latin.woff2',await fs.readFile('node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2'));
 await write('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="5" fill="#1c1c1d"/><text x="20" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-weight="300" font-size="27" fill="#2698ba">b</text></svg>');
 const js=await build({entryPoints:{app:'src/site.js'},bundle:true,format:'esm',splitting:true,outdir:'assets',chunkNames:'[name]-[hash]',minify:true,target:['es2022'],metafile:true});generated.push(...Object.keys(js.metafile.outputs));

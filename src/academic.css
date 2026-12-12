@@ -24,5 +24,15 @@ html[data-theme=dark]{color-scheme:dark;--bg:#1c1c1d;--ink:#e8e8e8;--muted:#abab
 .cv-block .publication-group-heading>h3{font-size:20px}
 
 .research-overview{max-width:72ch;margin-bottom:44px}.research-overview p{margin:0}.research-pillar>h2{font-size:27px;line-height:1.3;margin-bottom:26px}.research-pillar .research-visual{margin:0}.research-subtopic{margin-top:30px}.research-subtopic h3{font-size:19px;line-height:1.35;margin-bottom:12px}.research-subtopic p{margin:0}.research-pillar+.research-pillar{margin-top:64px;padding-top:36px;border-top:1px solid var(--line)}.robotics-research>p{max-width:74ch}.research-focus-list{padding-left:22px;margin:26px 0}.research-focus-list li{padding-left:3px;margin-bottom:17px}.research-outlook{color:var(--muted);font-size:15px}
+.robotics-research:focus-visible{outline:none}
+.robotics-research:focus-visible>h2{position:relative}
+.robotics-research:focus-visible>h2::before{content:"";position:absolute;inset:4px auto 4px -12px;border-left:2px solid var(--accent)}
+.microrobot-figure{margin:28px 0 32px}
+.microrobot-figure>a{display:block;cursor:zoom-in}
+.microrobot-figure img{width:100%;border-radius:6px}
+.microrobot-figure figcaption{margin-top:12px;font-size:14px;line-height:1.55}
+.microrobot-figure small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.microrobot-figure small a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.microrobot-figure small a:hover{color:var(--ink)}
 @media(max-width:900px){.research-pillar .research-reading{display:block;grid-column:1;grid-row:1}.research-pillar .research-visual{grid-row:2;margin:18px 0 0}}
 @media(max-width:640px){.research-overview{margin-bottom:36px}.research-pillar>h2{font-size:24px}.research-pillar+.research-pillar{margin-top:44px;padding-top:28px}}
